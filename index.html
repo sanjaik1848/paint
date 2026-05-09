@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anand Agencies — Authorized Paint Dealer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #09090F;
+  --blue: #1A6EF5;
+  --orange: #FF5C1A;
+  --silver: #B8C4D8;
+  --cream: #E8EDF5;
+  --muted: #5A6478;
+  --card: rgba(255,255,255,0.04);
+  --border: rgba(26,110,245,0.2);
+  --border-s: rgba(255,255,255,0.08);
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── INTRO ──────────────────────────────── */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #09090F;
+  overflow: hidden;
+  pointer-events: none;
+}
+#introCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#introCopy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+#introCopy.show { opacity: 1; }
+.intro-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  letter-spacing: 0.06em;
+  color: var(--cream);
+  line-height: 0.95;
+  text-align: center;
+}
+.intro-name span { color: var(--blue); }
+.intro-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(0.55rem, 1.5vw, 0.75rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-top: 1rem;
+  text-align: center;
+}
+
+/* ── SITE ───────────────────────────────── */
+#site { opacity: 0; transition: opacity 0.7s ease; }
+#site.show { opacity: 1; }
+
+/* ── NAV ────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4vw;
+  height: 68px;
+  background: rgba(9,9,15,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-s);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: var(--cream);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--blue); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.nav-links a:hover { color: var(--blue); }
+.nav-cta {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--blue);
+  color: #fff;
+  padding: 0.55rem 1.4rem;
+  text-decoration: none;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: background 0.25s;
+}
+.nav-cta:hover { background: var(--orange); }
+
+/* ── HERO ────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  padding: 68px 4vw 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,110,245,0.12) 0%, transparent 70%);
+  top: 50%; left: 30%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,92,26,0.08) 0%, transparent 70%);
+  top: 70%; right: 5%;
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; padding-top: 3rem; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(26,110,245,0.12);
+  border: 1px solid rgba(26,110,245,0.3);
+  padding: 0.4rem 1rem;
+  margin-bottom: 1.5rem;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+}
+.hero-badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--blue);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+.hero-badge span {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 6.5vw, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.5rem;
+}
+h1 .line-orange { color: var(--orange); }
+h1 .line-blue { color: var(--blue); }
+.hero-desc {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--silver);
+  font-weight: 300;
+  max-width: 42ch;
+  margin-bottom: 2.5rem;
+}
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--blue);
+  color: #fff;
+  padding: 0.9rem 2rem;
+  text-decoration: none;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: background 0.25s, transform 0.2s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--orange); transform: translateY(-2px); }
+.btn-outline {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream);
+  border: 1px solid var(--border-s);
+  padding: 0.9rem 2rem;
+  text-decoration: none;
+  display: inline-block;
+  transition: border-color 0.25s, color 0.25s;
+}
+.btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+.hero-stats {
+  display: flex; gap: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-s);
+}
+.stat-n {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--blue);
+}
+.stat-l {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+/* Hero Right — Paint Colour Panel */
+.hero-right {
+  position: relative;
+  z-index: 1;
+  padding-top: 5rem;
+}
+.paint-display {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  aspect-ratio: 1 / 1.1;
+  max-width: 440px;
+  margin: 0 auto;
+  border: 1px solid var(--border-s);
+}
+.pd-cell {
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.2rem;
+  transition: transform 0.4s;
+}
+.pd-cell:hover { transform: scale(1.02); z-index: 2; }
+.pd-cell:nth-child(1) {
+  grid-row: span 2;
+  background: linear-gradient(145deg, #0D1B4A 0%, #1A3FA8 45%, #1A6EF5 100%);
+}
+.pd-cell:nth-child(2) {
+  background: linear-gradient(135deg, #3B0D05 0%, #CC3D10 60%, #FF5C1A 100%);
+}
+.pd-cell:nth-child(3) {
+  background: linear-gradient(135deg, #0A2B14 0%, #157A34 60%, #22C55E 100%);
+}
+.pd-cell-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+.pd-cell-label strong {
+  display: block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  color: #fff;
+  font-weight: 400;
+  margin-bottom: 0.1rem;
+}
+/* Animated shimmer on automotive cell */
+.pd-cell:nth-child(1)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.07) 50%, transparent 60%);
+  animation: shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+/* ── BRANDS STRIP ──────────────────────── */
+#brands {
+  padding: 2.5rem 4vw;
+  border-top: 1px solid var(--border-s);
+  border-bottom: 1px solid var(--border-s);
+  overflow: hidden;
+  position: relative;
+}
+#brands::before, #brands::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+#brands::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+#brands::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+.brands-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.brands-track {
+  display: flex;
+  gap: 3rem;
+  animation: scroll-brands 24s linear infinite;
+  width: max-content;
+  align-items: center;
+}
+.brands-track:hover { animation-play-state: paused; }
+@keyframes scroll-brands { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.brand-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--border-s);
+  padding: 0.6rem 1.4rem;
+  white-space: nowrap;
+  transition: border-color 0.3s;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  cursor: default;
+}
+.brand-chip:hover { border-color: var(--blue); }
+.brand-chip-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  flex-shrink: 0;
+}
+.brand-chip span {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+}
+
+/* ── SECTION COMMON ──────────────────── */
+section.padded { padding: 6rem 4vw; }
+.sec-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.sec-tag::before {
+  content: '';
+  width: 1.5rem; height: 2px;
+  background: var(--blue);
+  flex-shrink: 0;
+}
+h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 4vw, 3.8rem);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.5rem;
+}
+h2 .o { color: var(--orange); }
+h2 .b { color: var(--blue); }
+
+/* ── CATEGORIES ──────────────────────── */
+#categories { padding: 6rem 4vw; }
+.cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 3.5rem;
+  background: var(--border-s);
+}
+.cat-panel {
+  background: var(--bg);
+  padding: 3.5rem;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: background 0.4s;
+}
+.cat-panel:hover { background: rgba(255,255,255,0.025); }
+.cat-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  transition: transform 0.4s;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.cat-panel.auto::before { background: linear-gradient(90deg, var(--blue), #7CB9FF); }
+.cat-panel.deco::before { background: linear-gradient(90deg, var(--orange), #FFB88C); }
+.cat-panel:hover::before { transform: scaleX(1); }
+.cat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  position: absolute;
+  top: 2rem; right: 2.5rem;
+  opacity: 0.06;
+  pointer-events: none;
+}
+.cat-icon-wrap {
+  width: 64px; height: 64px;
+  border: 1px solid var(--border-s);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+.cat-panel.auto .cat-icon-wrap { border-color: rgba(26,110,245,0.3); }
+.cat-panel.deco .cat-icon-wrap { border-color: rgba(255,92,26,0.3); }
+.cat-panel h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.cat-panel.auto h3 { color: #7CB9FF; }
+.cat-panel.deco h3 { color: #FFB88C; }
+.cat-panel p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--silver);
+  font-weight: 300;
+  max-width: 42ch;
+  margin-bottom: 2rem;
+}
+.cat-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cat-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border-s);
+  color: var(--silver);
+  transition: all 0.25s;
+}
+.cat-panel.auto .cat-tag:hover { border-color: var(--blue); color: var(--blue); background: rgba(26,110,245,0.08); }
+.cat-panel.deco .cat-tag:hover { border-color: var(--orange); color: var(--orange); background: rgba(255,92,26,0.08); }
+.cat-learn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  margin-top: 1.5rem;
+  transition: gap 0.25s;
+}
+.cat-panel.auto .cat-learn { color: var(--blue); }
+.cat-panel.deco .cat-learn { color: var(--orange); }
+.cat-learn:hover { gap: 0.9rem; }
+
+/* ── SERVICES ──────────────────────── */
+#services {
+  padding: 6rem 4vw;
+  border-top: 1px solid var(--border-s);
+  background: rgba(26,110,245,0.02);
+}
+.services-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+  margin-bottom: 3.5rem;
+}
+.services-sub {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--silver);
+  font-weight: 300;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border-s);
+}
+.svc-card {
+  background: var(--bg);
+  padding: 2rem 1.75rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.svc-card:hover { background: var(--card); }
+.svc-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s;
+}
+.svc-card:hover::after { transform: scaleX(1); }
+.svc-icon { font-size: 1.8rem; }
+.svc-card h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  line-height: 1.1;
+}
+.svc-card p {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+/* ── COLOUR MATCHER ──────────────────── */
+#colour-match {
+  padding: 6rem 4vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+  border-top: 1px solid var(--border-s);
+}
+.cm-palette {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin-bottom: 1.5rem;
+}
+.swatch {
+  aspect-ratio: 1;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.swatch:hover { transform: scale(1.15); z-index: 2; }
+.swatch.selected {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 2px var(--cream);
+  z-index: 3;
+}
+.cm-preview {
+  height: 140px;
+  border: 1px solid var(--border-s);
+  transition: background 0.5s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem 1.2rem;
+  position: relative;
+  overflow: hidden;
+}
+.cm-preview::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 50%, rgba(255,255,255,0.05) 55%, transparent 60%);
+  animation: shimmer 2s ease-in-out infinite;
+}
+.cm-preview-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  position: relative; z-index: 1;
+}
+.cm-preview-label strong {
+  display: block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  font-weight: 400;
+  color: #fff;
+}
+.cm-info p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--silver);
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+}
+.cm-features { display: flex; flex-direction: column; gap: 0.75rem; margin: 1.5rem 0 2rem; }
+.cm-feat {
+  display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.9rem; color: var(--silver);
+}
+.cm-feat-icon {
+  width: 28px; height: 28px; border-radius: 4px;
+  background: rgba(26,110,245,0.12);
+  border: 1px solid rgba(26,110,245,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; flex-shrink: 0;
+}
+
+/* ── WHY US ──────────────────────────── */
+#why {
+  padding: 6rem 4vw;
+  border-top: 1px solid var(--border-s);
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-s);
+  margin-top: 3.5rem;
+}
+.why-card {
+  background: var(--bg);
+  padding: 2.5rem 2rem;
+  position: relative;
+  transition: background 0.3s;
+}
+.why-card:hover { background: var(--card); }
+.why-card-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  color: rgba(26,110,245,0.1);
+  line-height: 1;
+  position: absolute;
+  top: 1.5rem; right: 1.5rem;
+  letter-spacing: 0.05em;
+}
+.why-icon { font-size: 2rem; margin-bottom: 1rem; }
+.why-card h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.6rem;
+}
+.why-card p {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+/* ── TESTIMONIALS ────────────────────── */
+#testimonials {
+  padding: 6rem 4vw;
+  border-top: 1px solid var(--border-s);
+  background: rgba(255,92,26,0.02);
+}
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-s);
+  margin-top: 3.5rem;
+}
+.testi-card {
+  background: var(--bg);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: background 0.3s;
+}
+.testi-card:hover { background: var(--card); }
+.testi-stars { color: var(--orange); letter-spacing: 0.15em; font-size: 0.85rem; }
+.testi-text {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--silver);
+  font-weight: 300;
+  font-style: italic;
+  flex-grow: 1;
+}
+.testi-author {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-s);
+}
+.testi-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+.testi-author-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+.testi-author-role {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── CONTACT ─────────────────────────── */
+#contact {
+  padding: 6rem 4vw;
+  border-top: 1px solid var(--border-s);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 6rem;
+  align-items: start;
+}
+.contact-left p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--silver);
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+.c-items { display: flex; flex-direction: column; gap: 1.2rem; }
+.c-item {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border-s);
+  transition: border-color 0.25s, background 0.25s;
+}
+.c-item:hover { border-color: var(--blue); background: rgba(26,110,245,0.05); }
+.c-icon {
+  width: 38px; height: 38px;
+  background: rgba(26,110,245,0.1);
+  border: 1px solid rgba(26,110,245,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.c-text strong {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 0.25rem;
+}
+.c-text span { font-size: 0.9rem; color: var(--silver); }
+.contact-form { display: flex; flex-direction: column; gap: 0.9rem; }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.cf-field { display: flex; flex-direction: column; gap: 0.35rem; }
+.cf-field label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.cf-field input,
+.cf-field select,
+.cf-field textarea {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-s);
+  color: var(--cream);
+  padding: 0.8rem 1rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s;
+  width: 100%;
+}
+.cf-field input:focus, .cf-field select:focus, .cf-field textarea:focus {
+  border-color: var(--blue);
+  background: rgba(26,110,245,0.06);
+}
+.cf-field select option { background: #12141F; }
+.cf-field textarea { resize: vertical; min-height: 100px; }
+.cf-submit {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  padding: 1rem;
+  cursor: pointer;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: background 0.25s;
+  margin-top: 0.3rem;
+}
+.cf-submit:hover { background: var(--orange); }
+
+/* ── FOOTER ──────────────────────────── */
+footer {
+  border-top: 1px solid var(--border-s);
+  padding: 2rem 4vw;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 2rem;
+}
+.ft-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+}
+.ft-logo span { color: var(--blue); }
+.ft-copy {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.ft-links { display: flex; gap: 2rem; }
+.ft-links a {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.ft-links a:hover { color: var(--blue); }
+
+/* ── SCROLL ANIM ──────────────────────── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.fade-up.in { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ──────────────────────── */
+@media (max-width: 900px) {
+  #hero, .cat-grid, #colour-match, #contact { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid, .testi-grid { grid-template-columns: 1fr; }
+  .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+  .nav-links { display: none; }
+  footer { grid-template-columns: 1fr; gap: 1rem; }
+  .cm-palette { grid-template-columns: repeat(6, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── INTRO ──────────────────────────────────────── -->
+<div id="intro">
+  <canvas id="introCanvas"></canvas>
+  <div id="introCopy">
+    <div class="intro-name"><span>Anand</span><br>Agencies</div>
+    <div class="intro-sub">Authorized Automotive &amp; Decorative Paints Dealer</div>
+  </div>
+</div>
+
+<!-- ─── SITE ───────────────────────────────────────── -->
+<div id="site">
+
+<nav>
+  <a href="#" class="nav-logo"><span>Anand</span> Agencies</a>
+  <ul class="nav-links">
+    <li><a href="#categories">Products</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#colour-match">Colour Lab</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Authorized Dealer · Est. 2004</span>
+    </div>
+    <h1>Your City's<br><span class="line-blue">Trusted</span><br><span class="line-orange">Paint</span> Hub</h1>
+    <p class="hero-desc">
+      Anand Agencies is your one-stop authorized dealer for premium automotive and decorative paints. From showroom-finish car coatings to designer wall solutions — we carry every colour you imagine.
+    </p>
+    <div class="hero-btns">
+      <a href="#categories" class="btn-primary">Explore Products</a>
+      <a href="#contact" class="btn-outline">Get a Quote</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-n">20+</div>
+        <div class="stat-l">Years Serving</div>
+      </div>
+      <div>
+        <div class="stat-n">50K+</div>
+        <div class="stat-l">Colours in Stock</div>
+      </div>
+      <div>
+        <div class="stat-n">8+</div>
+        <div class="stat-l">Top Brands</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="paint-display">
+      <div class="pd-cell">
+        <div class="pd-cell-label">
+          <strong>Automotive</strong>
+          Premium Body Coat
+        </div>
+      </div>
+      <div class="pd-cell">
+        <div class="pd-cell-label">
+          <strong>Exterior</strong>
+          Weather Shield
+        </div>
+      </div>
+      <div class="pd-cell">
+        <div class="pd-cell-label">
+          <strong>Interior</strong>
+          Designer Finish
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div id="brands">
+  <p class="brands-label">Authorized Dealer for</p>
+  <div class="brands-track" id="brandsTrack">
+    <!-- repeated twice for seamless loop -->
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#E31837"></div><span>Asian Paints</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#0066CC"></div><span>Nerolac</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#008C44"></div><span>Berger Paints</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#FFA500"></div><span>Dulux / AkzoNobel</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#CC0000"></div><span>Sikkens</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#003087"></div><span>PPG</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#E4002B"></div><span>3M</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#7B2D8B"></div><span>Nippon Paint</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#E31837"></div><span>Asian Paints</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#0066CC"></div><span>Nerolac</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#008C44"></div><span>Berger Paints</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#FFA500"></div><span>Dulux / AkzoNobel</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#CC0000"></div><span>Sikkens</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#003087"></div><span>PPG</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#E4002B"></div><span>3M</span></div>
+    <div class="brand-chip"><div class="brand-chip-dot" style="background:#7B2D8B"></div><span>Nippon Paint</span></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories" class="padded">
+  <div class="fade-up">
+    <div class="sec-tag">Product Categories</div>
+    <h2>AUTOMOTIVE &amp;<br><span class="o">DECORATIVE</span> PAINTS</h2>
+  </div>
+  <div class="cat-grid fade-up">
+    <!-- Automotive -->
+    <div class="cat-panel auto">
+      <div class="cat-num">01</div>
+      <div class="cat-icon-wrap">🚗</div>
+      <h3>Automotive<br>Paints</h3>
+      <p>Factory-grade automotive coatings for body shops, garages, and refinishing centres. Precise colour-match technology, UV-stable primers, basecoats, clearcoats, and ancillaries for every vehicle type.</p>
+      <div class="cat-tags">
+        <div class="cat-tag">Primers</div>
+        <div class="cat-tag">Basecoats</div>
+        <div class="cat-tag">Clearcoats</div>
+        <div class="cat-tag">Metallic</div>
+        <div class="cat-tag">Pearl Effects</div>
+        <div class="cat-tag">2K Systems</div>
+        <div class="cat-tag">Thinners</div>
+        <div class="cat-tag">Hardeners</div>
+        <div class="cat-tag">Body Fillers</div>
+      </div>
+      <a href="#contact" class="cat-learn">Enquire Now →</a>
+    </div>
+    <!-- Decorative -->
+    <div class="cat-panel deco">
+      <div class="cat-num">02</div>
+      <div class="cat-icon-wrap">🏠</div>
+      <h3>Decorative<br>Paints</h3>
+      <p>Premium interior and exterior wall solutions for homes, offices, and commercial spaces. From smooth emulsions and textured finishes to waterproofing — we carry the complete range for every surface.</p>
+      <div class="cat-tags">
+        <div class="cat-tag">Interior Emulsion</div>
+        <div class="cat-tag">Exterior Emulsion</div>
+        <div class="cat-tag">Texture Finish</div>
+        <div class="cat-tag">Waterproofing</div>
+        <div class="cat-tag">Enamel</div>
+        <div class="cat-tag">Wood Polish</div>
+        <div class="cat-tag">Distemper</div>
+        <div class="cat-tag">Primers</div>
+        <div class="cat-tag">Putty</div>
+      </div>
+      <a href="#contact" class="cat-learn">Enquire Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header fade-up">
+    <div>
+      <div class="sec-tag">What We Offer</div>
+      <h2>MORE THAN<br>JUST <span class="b">PAINTS</span></h2>
+    </div>
+    <p class="services-sub">
+      Beyond supplying world-class products, Anand Agencies provides expert guidance, colour consultation, and technical support to ensure every project is a success.
+    </p>
+  </div>
+  <div class="services-grid fade-up">
+    <div class="svc-card">
+      <div class="svc-icon">🎨</div>
+      <h4>Colour Consultation</h4>
+      <p>Our trained colour consultants help you pick the perfect shade for walls, exteriors, or vehicles.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🔬</div>
+      <h4>Colour Matching</h4>
+      <p>Computerised colour-match system for automotive touch-ups — exact OEM codes on demand.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🚚</div>
+      <h4>Bulk Delivery</h4>
+      <p>Fast bulk delivery for contractors, body shops, and builders. Same-day dispatch available.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🛠️</div>
+      <h4>Technical Support</h4>
+      <p>Application guidance, surface prep advice, and after-sales support from our product specialists.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLOUR LAB -->
+<section id="colour-match">
+  <div class="cm-info fade-up">
+    <div class="sec-tag">Interactive Colour Lab</div>
+    <h2>FIND YOUR<br><span class="o">PERFECT</span> SHADE</h2>
+    <p>Browse from thousands of shades across our decorative paint range. Our in-store colour matching machine can mix any shade you choose on the spot.</p>
+    <div class="cm-features">
+      <div class="cm-feat"><div class="cm-feat-icon">🎯</div>Computerised tinting machines in-store</div>
+      <div class="cm-feat"><div class="cm-feat-icon">📱</div>Match from any photo or reference</div>
+      <div class="cm-feat"><div class="cm-feat-icon">🚗</div>OEM automotive colour codes stocked</div>
+      <div class="cm-feat"><div class="cm-feat-icon">⚡</div>Ready in minutes — no waiting</div>
+    </div>
+    <a href="#contact" class="btn-primary">Book Colour Session</a>
+  </div>
+  <div class="fade-up">
+    <div class="cm-preview" id="cmPreview" style="background:#1A3FA8">
+      <div class="cm-preview-label">
+        <strong id="cmName">Ocean Blue</strong>
+        Click any swatch below
+      </div>
+    </div>
+    <div class="cm-palette" id="cmPalette" style="margin-top:8px"></div>
+  </div>
+</section>
+
+<!-- WHY ANAND AGENCIES -->
+<section id="why" class="padded">
+  <div class="fade-up">
+    <div class="sec-tag">Why Choose Us</div>
+    <h2>THE <span class="b">ANAND</span><br>DIFFERENCE</h2>
+  </div>
+  <div class="why-grid fade-up">
+    <div class="why-card">
+      <div class="why-card-num">01</div>
+      <div class="why-icon">🏆</div>
+      <h4>Authorized Dealer</h4>
+      <p>100% genuine products direct from top manufacturers. All brands, all ranges — no grey market goods, ever.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-num">02</div>
+      <div class="why-icon">📦</div>
+      <h4>Largest Stock</h4>
+      <p>Over 50,000 colour variants in stock. Walk in, pick your shade, leave the same day — no order waiting.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-num">03</div>
+      <div class="why-icon">💰</div>
+      <h4>Best Prices</h4>
+      <p>Direct dealer pricing means you get the best rates in the city with no compromise on quality or authenticity.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-num">04</div>
+      <div class="why-icon">🔬</div>
+      <h4>Colour Tech</h4>
+      <p>In-store computerised tinting and automotive colour-matching system for perfect results every time.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-num">05</div>
+      <div class="why-icon">🤝</div>
+      <h4>Trade Accounts</h4>
+      <p>Special credit accounts and discounts for painters, contractors, body shops, and builders.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-num">06</div>
+      <div class="why-icon">⭐</div>
+      <h4>20 Years Trust</h4>
+      <p>Two decades of serving the city's contractors, homeowners, and auto professionals with consistency.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="fade-up">
+    <div class="sec-tag">Customer Reviews</div>
+    <h2>WHAT THEY<br><span class="o">SAY</span> ABOUT US</h2>
+  </div>
+  <div class="testi-grid fade-up">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Best paint dealer in town. Got the exact colour match for my car's touchup — the computerised system is spot on. Service is fast and staff are very knowledgeable."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(26,110,245,0.15);color:#7CB9FF">RK</div>
+        <div>
+          <div class="testi-author-name">Ramesh Kumar</div>
+          <div class="testi-author-role">Auto Body Shop Owner</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I renovated my entire house and Anand Agencies guided me through every shade. The Asian Paints range they stock is unmatched — quality and price both excellent."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(255,92,26,0.15);color:#FFB88C">SN</div>
+        <div>
+          <div class="testi-author-name">Sunitha Nair</div>
+          <div class="testi-author-role">Homeowner</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"As a painting contractor I need reliability. Anand Agencies delivers on time every time, has bulk pricing, and the credit account facility makes project management so much easier."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(34,197,94,0.12);color:#86EFAC">VP</div>
+        <div>
+          <div class="testi-author-name">Vijay Prakash</div>
+          <div class="testi-author-role">Painting Contractor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left fade-up">
+    <div class="sec-tag">Visit or Call Us</div>
+    <h2>LET'S FIND<br>YOUR <span class="b">COLOUR</span></h2>
+    <p>Walk into our store or reach out for bulk orders, trade enquiries, colour matching, or any product guidance. We're here to help.</p>
+    <div class="c-items">
+      <div class="c-item">
+        <div class="c-icon">📍</div>
+        <div class="c-text">
+          <strong>Store Address</strong>
+          <span>12, Industrial Layout Road, Coimbatore — 641 018</span>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">📞</div>
+        <div class="c-text">
+          <strong>Phone / WhatsApp</strong>
+          <span>+91 98400 XXXXX</span>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">🕒</div>
+        <div class="c-text">
+          <strong>Store Hours</strong>
+          <span>Mon – Sat: 9:00 AM – 7:30 PM &nbsp;|&nbsp; Sun: 10:00 AM – 2:00 PM</span>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">✉️</div>
+        <div class="c-text">
+          <strong>Email</strong>
+          <span>orders@anandagencies.in</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fade-up">
+    <div class="sec-tag">Send an Enquiry</div>
+    <div class="contact-form">
+      <div class="cf-row">
+        <div class="cf-field"><label>Name</label><input type="text" placeholder="Your Name"></div>
+        <div class="cf-field"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+      </div>
+      <div class="cf-field"><label>Email</label><input type="email" placeholder="email@example.com"></div>
+      <div class="cf-field">
+        <label>Enquiry Type</label>
+        <select>
+          <option value="">Select…</option>
+          <option>Automotive Paint — Retail</option>
+          <option>Automotive Paint — Bulk / Body Shop</option>
+          <option>Decorative Paint — Retail</option>
+          <option>Decorative Paint — Contractor / Bulk</option>
+          <option>Colour Matching Service</option>
+          <option>Trade Account Opening</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="cf-field"><label>Brand / Product (optional)</label><input type="text" placeholder="e.g. Asian Paints Royale, Nerolac Impression…"></div>
+      <div class="cf-field"><label>Message</label><textarea placeholder="Tell us about your requirement — quantity, shade, project type…"></textarea></div>
+      <button class="cf-submit" id="cfSubmit">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-logo"><span>Anand</span> Agencies</div>
+  <span class="ft-copy">© 2026 Anand Agencies. All rights reserved.</span>
+  <div class="ft-links">
+    <a href="#categories">Products</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+</div><!-- /site -->
+
+<script>
+/* ═══════════════════════════════════════════════
+   COLOUR SWATCH LAB
+═══════════════════════════════════════════════ */
+const swatches = [
+  {name:'Ocean Blue',     hex:'#1A3FA8'},
+  {name:'Electric Blue',  hex:'#1A6EF5'},
+  {name:'Sky Mist',       hex:'#7CB9FF'},
+  {name:'Flame Orange',   hex:'#FF5C1A'},
+  {name:'Sunset Amber',   hex:'#F59E1A'},
+  {name:'Pearl White',    hex:'#E8EDF5'},
+  {name:'Racing Red',     hex:'#CC2200'},
+  {name:'Forest Green',   hex:'#157A34'},
+  {name:'Emerald',        hex:'#22C55E'},
+  {name:'Royal Purple',   hex:'#7C3AED'},
+  {name:'Charcoal',       hex:'#2D3340'},
+  {name:'Metallic Silver',hex:'#8A96AA'},
+];
+const palette = document.getElementById('cmPalette');
+const preview = document.getElementById('cmPreview');
+const cmName  = document.getElementById('cmName');
+
+swatches.forEach((s, i) => {
+  const el = document.createElement('div');
+  el.className = 'swatch' + (i === 0 ? ' selected' : '');
+  el.style.background = s.hex;
+  el.title = s.name;
+  el.onclick = () => {
+    document.querySelectorAll('.swatch').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    preview.style.background = s.hex;
+    cmName.textContent = s.name;
+  };
+  palette.appendChild(el);
+});
+
+/* ═══════════════════════════════════════════════
+   INTRO PAINT DROP ANIMATION
+═══════════════════════════════════════════════ */
+(function() {
+  const canvas = document.getElementById('introCanvas');
+  const ctx = canvas.getContext('2d');
+  const intro = document.getElementById('intro');
+  const introCopy = document.getElementById('introCopy');
+  const site = document.getElementById('site');
+
+  let W, H;
+  function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+  resize(); addEventListener('resize', resize);
+
+  const PAINT_COLORS = [
+    '#1A6EF5', '#FF5C1A', '#22C55E', '#E8EDF5',
+    '#F59E1A', '#CC2200', '#7C3AED', '#1A3FA8'
+  ];
+
+  let t0 = null;
+  const DUR = 3500;
+
+  // Splat particles
+  let splats = [];
+  let splatDone = false;
+
+  // Paint streak trails
+  let streaks = [];
+  function buildStreaks(cx, cy) {
+    streaks = [];
+    for (let i = 0; i < 22; i++) {
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.4;
+      streaks.push({
+        x: cx, y: cy,
+        angle,
+        speed: 5 + Math.random() * 12,
+        len: 30 + Math.random() * 80,
+        color: PAINT_COLORS[Math.floor(Math.random() * PAINT_COLORS.length)],
+        width: 2 + Math.random() * 5,
+        life: 1
+      });
+    }
+    // Horizontal sprays
+    for (let i = 0; i < 16; i++) {
+      const angle = (Math.random() > 0.5 ? 0 : Math.PI) + (Math.random() - 0.5) * 0.8;
+      streaks.push({
+        x: cx, y: cy,
+        angle,
+        speed: 4 + Math.random() * 10,
+        len: 20 + Math.random() * 60,
+        color: PAINT_COLORS[Math.floor(Math.random() * PAINT_COLORS.length)],
+        width: 1.5 + Math.random() * 4,
+        life: 1
+      });
+    }
+  }
+
+  let blobs = [];
+  function buildBlobs(cx, cy) {
+    blobs = [];
+    for (let i = 0; i < 35; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 20 + Math.random() * 180;
+      blobs.push({
+        x: cx + Math.cos(angle) * dist * 0.3,
+        y: cy + Math.sin(angle) * dist * 0.15,
+        tx: cx + Math.cos(angle) * dist,
+        ty: cy + Math.sin(angle) * dist * 0.5,
+        r: 4 + Math.random() * 14,
+        color: PAINT_COLORS[Math.floor(Math.random() * PAINT_COLORS.length)],
+      });
+    }
+  }
+
+  function easeOut3(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeIn3(t) { return t * t * t; }
+  function easeIO(t) { return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function drawMetallicDrop(cx, cy, ry, stretch) {
+    const rx = ry * 0.6;
+    const grad = ctx.createLinearGradient(cx - rx, cy - ry, cx + rx, cy + ry * 0.5);
+    grad.addColorStop(0, '#B8C4D8');
+    grad.addColorStop(0.3, '#1A6EF5');
+    grad.addColorStop(0.6, '#0D3FA0');
+    grad.addColorStop(1, '#091A50');
+
+    ctx.save();
+    ctx.fillStyle = grad;
+
+    // Bulge body
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry * 0.65, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Pointed tip going up
+    ctx.beginPath();
+    ctx.moveTo(cx - rx * 0.5, cy - ry * 0.3);
+    ctx.quadraticCurveTo(cx, cy - ry * stretch, cx + rx * 0.5, cy - ry * 0.3);
+    ctx.fill();
+
+    // Highlight
+    ctx.fillStyle = 'rgba(255,255,255,0.2)';
+    ctx.beginPath();
+    ctx.ellipse(cx - rx * 0.3, cy - ry * 0.1, rx * 0.2, ry * 0.15, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function frame(ts) {
+    if (!t0) t0 = ts;
+    const elapsed = ts - t0;
+    const t = Math.min(elapsed / DUR, 1);
+
+    ctx.fillStyle = '#09090F';
+    ctx.fillRect(0, 0, W, H);
+
+    const cx = W / 2;
+
+    // ── DROP FALLS  (0 → 0.35) ──────────────────
+    if (t < 0.38) {
+      const p = t / 0.38;
+      const dropY = lerp(-80, H - 80, easeIn3(p));
+      const ry = lerp(14, 24, p);
+      const stretch = lerp(1.2, 2.5, easeIn3(p));
+
+      // Motion trail
+      for (let i = 1; i <= 8; i++) {
+        const ty2 = dropY - i * ry * 0.9;
+        ctx.save();
+        ctx.globalAlpha = (1 - i / 9) * 0.25;
+        drawMetallicDrop(cx, ty2, ry * (1 - i * 0.08), stretch * 0.7);
+        ctx.restore();
+      }
+      drawMetallicDrop(cx, dropY, ry, stretch);
+    }
+
+    // ── IMPACT (0.35 → 0.6) ──────────────────────
+    if (t >= 0.33 && t < 0.62) {
+      if (!splatDone) {
+        buildStreaks(cx, H - 80);
+        buildBlobs(cx, H - 80);
+        splatDone = true;
+      }
+      const age = (t - 0.35) / 0.25;
+      if (age < 0) { requestAnimationFrame(frame); return; }
+
+      // Concentric rings
+      for (let r = 0; r < 3; r++) {
+        const delay = r * 0.15;
+        const rAge = Math.max(0, age - delay);
+        if (rAge <= 0) continue;
+        const ringR = lerp(0, W * (0.35 + r * 0.12), easeOut3(Math.min(rAge, 1)));
+        ctx.save();
+        ctx.strokeStyle = PAINT_COLORS[r * 2];
+        ctx.globalAlpha = (1 - easeOut3(Math.min(rAge, 1))) * 0.5;
+        ctx.lineWidth = 2.5 - r * 0.5;
+        ctx.beginPath();
+        ctx.ellipse(cx, H - 80, ringR, ringR * 0.22, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Paint streaks
+      const prog = Math.min(age * 1.5, 1);
+      streaks.forEach(s => {
+        const ex = s.x + Math.cos(s.angle) * s.speed * prog * 30;
+        const ey = s.y + Math.sin(s.angle) * s.speed * prog * 30;
+        ctx.save();
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.width * (1 - prog * 0.5);
+        ctx.globalAlpha = (1 - easeOut3(prog)) * 0.8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Blobs
+      blobs.forEach(b => {
+        const bx = lerp(b.x, b.tx, easeOut3(prog));
+        const by = lerp(b.y, b.ty, easeOut3(prog));
+        ctx.save();
+        ctx.fillStyle = b.color;
+        ctx.globalAlpha = (1 - prog * 0.7) * 0.9;
+        ctx.beginPath();
+        ctx.arc(bx, by, b.r * (1 - prog * 0.5), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    // ── FLOOD (0.5 → 0.8) ─────────────────────────
+    if (t >= 0.50) {
+      const p = Math.min((t - 0.50) / 0.30, 1);
+      const maxR = Math.hypot(W, H);
+      const r = lerp(0, maxR, easeIO(p));
+
+      const grad = ctx.createRadialGradient(cx, H - 80, 0, cx, H - 80, r);
+      grad.addColorStop(0, '#1A6EF5');
+      grad.addColorStop(0.25, '#0D3FA0');
+      grad.addColorStop(0.5, '#FF5C1A');
+      grad.addColorStop(0.75, '#1A3FA8');
+      grad.addColorStop(1, 'rgba(9,9,15,0.9)');
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, H - 80, r, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // ── BRAND REVEAL (0.72 → 0.88) ─────────────────
+    if (t >= 0.72) { introCopy.classList.add('show'); }
+
+    // ── WIPE (0.82 → 1.0) ─────────────────────────
+    if (t >= 0.82) {
+      const p = (t - 0.82) / 0.18;
+      const r = lerp(0, Math.hypot(W, H) * 1.2, easeIO(p));
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, H / 2, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#09090F';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // ── DONE ──────────────────────────────────────
+    if (t >= 0.99) {
+      site.classList.add('show');
+      intro.style.transition = 'opacity 0.4s';
+      intro.style.opacity = '0';
+      setTimeout(() => intro.remove(), 420);
+      return;
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ═══════════════════════════════════════════════
+   SCROLL FADE-IN
+═══════════════════════════════════════════════ */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+/* ═══════════════════════════════════════════════
+   CONTACT FORM
+═══════════════════════════════════════════════ */
+document.getElementById('cfSubmit').addEventListener('click', function() {
+  this.textContent = 'Enquiry Sent ✓';
+  this.style.background = '#22C55E';
+  setTimeout(() => {
+    this.textContent = 'Send Enquiry →';
+    this.style.background = '';
+  }, 3000);
+});
+</script>
+</body>
+</html>
